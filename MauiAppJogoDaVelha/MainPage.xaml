@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppJogoDaVelha.MainPage"
+             Title="Jogo da Velha">
+
+    <!-- Fundo em tons de roxo e rosa -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E1BEE7" Offset="0.0" />
+            <!-- Rosa claro -->
+            <GradientStop Color="#BA68C8" Offset="0.5" />
+            <!-- Roxo médio -->
+            <GradientStop Color="#9C27B0" Offset="1.0" />
+            <!-- Roxo forte -->
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <!-- Estilo padrão dos botões do tabuleiro -->
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#F3E5F5" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="TextColor" Value="#6A1B9A" />
+            <Setter Property="FontSize" Value="60" />
+            <Setter Property="BorderWidth" Value="2" />
+            <Setter Property="BorderColor" Value="#CE93D8" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Título -->
+        <Label Text="Jogo da Velha"
+               HorizontalOptions="Center"
+               TextColor="#4A148C"
+               FontSize="42"
+               FontAttributes="Bold"
+               Margin="0,30,0,10"/>
+
+        <!-- Grade do jogo -->
+        <Grid x:Name="Tabuleiro"
+              RowDefinitions="Auto, Auto, Auto"
+              ColumnDefinitions="Auto, Auto, Auto"
+              RowSpacing="15" ColumnSpacing="15"
+              HorizontalOptions="Center">
+
+            <!-- Linha 1 -->
+            <Button x:Name="btn10" Grid.Row="0" Grid.Column="0" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn11" Grid.Row="0" Grid.Column="1" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn12" Grid.Row="0" Grid.Column="2" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+
+            <!-- Linha 2 -->
+            <Button x:Name="btn20" Grid.Row="1" Grid.Column="0" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn21" Grid.Row="1" Grid.Column="1" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn22" Grid.Row="1" Grid.Column="2" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+
+            <!-- Linha 3 -->
+            <Button x:Name="btn30" Grid.Row="2" Grid.Column="0" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn31" Grid.Row="2" Grid.Column="1" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+            <Button x:Name="btn32" Grid.Row="2" Grid.Column="2" WidthRequest="100" HeightRequest="100" Clicked="Button_Clicked" />
+        </Grid>
+
+        <!-- Botão de Reiniciar -->
+        <Button Text=" Reiniciar Jogo"
+                Clicked="Reiniciar_Clicked"
+                BackgroundColor="#AB47BC"
+                TextColor="White"
+                CornerRadius="25"
+                FontSize="22"
+                FontAttributes="Bold"
+                Padding="15,5"
+                WidthRequest="220"
+                HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
